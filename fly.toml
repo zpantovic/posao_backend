@@ -1,4 +1,4 @@
-app = "posao-backend"
+app = "posao-backend-uhw-ag"
 primary_region = "ams"
 
 [env]
