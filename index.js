@@ -1,7 +1,18 @@
+require('dotenv').config();
+const dns = require('dns');
+dns.setServers(['8.8.8.8', '8.8.4.4']);
 const express = require('express');
-const app = express();
+const mongoose = require('mongoose');
 
+const app = express();
 app.use(express.json());
+
+mongoose.connect(process.env.MONGODB_URI)
+  .then(() => console.log('MongoDB povezan'))
+  .catch(err => {
+    console.error('MongoDB greška:', err.message);
+    process.exit(1);
+  });
 
 app.get('/', (req, res) => {
   res.send('Backend radi!');
